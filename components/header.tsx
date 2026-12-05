@@ -3,6 +3,7 @@
 import React from "react";
 import { links } from "@/lib/data";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { BsMoon, BsSun } from "react-icons/bs";
 import { useActiveSectionContext } from "@/context/active-section-context";
@@ -12,6 +13,9 @@ export default function Header() {
   const { activeSection, setActiveSection, setTimeOfLastClick } =
     useActiveSectionContext();
   const { theme, toggleTheme } = useTheme();
+  // Section links are hashes on the home page; elsewhere they lead back to it
+  const onHome = usePathname() === "/";
+  const to = (hash: string) => (onHome ? hash : `/${hash}`);
 
   const goTo = (name: (typeof links)[number]["name"]) => {
     setActiveSection(name);
@@ -22,7 +26,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-rule/80 bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-page items-center justify-between gap-4 px-4 sm:px-8">
         <Link
-          href="#home"
+          href={to("#home")}
           className="flex items-center gap-2.5 font-bold"
           onClick={() => goTo("Home")}
         >
@@ -41,11 +45,11 @@ export default function Header() {
               .map((link) => (
                 <li key={link.hash}>
                   <Link
-                    href={link.hash}
-                    aria-current={activeSection === link.name ? "true" : undefined}
+                    href={to(link.hash)}
+                    aria-current={onHome && activeSection === link.name ? "true" : undefined}
                     className={clsx(
                       "block px-2 py-2 underline-offset-[6px] transition-colors hover:text-ink sm:px-3",
-                      activeSection === link.name
+                      onHome && activeSection === link.name
                         ? "text-ink underline decoration-sayso decoration-2"
                         : "text-muted"
                     )}

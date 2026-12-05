@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import SectionHeading from "./section-heading";
 import RichText from "./rich-text";
 import { experiencesData } from "@/lib/data";
@@ -45,6 +46,15 @@ export default function Experience() {
                 <p className="mt-1 text-muted">
                   {job.date}, {job.location}
                 </p>
+                {"caseStudy" in job && (
+                  <Link
+                    href={job.caseStudy.href}
+                    className="mt-5 inline-block rounded-full px-4 py-2 text-sm font-semibold transition-transform hover:-translate-y-0.5"
+                    style={{ color, background: `rgb(var(--${job.branch}) / 0.14)` }}
+                  >
+                    {job.caseStudy.label} &rarr;
+                  </Link>
+                )}
               </div>
 
               {/* Bullets hang off a branch line, like commits on a lane */}

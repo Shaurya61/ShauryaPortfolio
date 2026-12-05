@@ -38,6 +38,7 @@ export const commits: { branch: BranchKey; message: string; detail: string; at?:
   { branch: "zfunds", message: "feat(orders): STP and SWP with daily reconciliation", detail: "BSE StAR MF orders, reconciled twice a day with investor notifications." },
   { branch: "zfunds", message: "feat(sites): website builder in 4 days, 40,000+ users", detail: "Built and released in four days, and cut its OpenAI image cost by 50%." },
   { branch: "zfunds", message: "perf(certs): 90s → 3s with in-memory templates", detail: "Caching preprocessed templates in memory, serving 15,000+ certificates." },
+  { branch: "zfunds", message: "feat(bonds): bond investing end to end on Grip", detail: "Built from design to launch: browsing, KYC, checkout, payments, portfolio and selling." },
 ];
 
 export const experiencesData = [
@@ -50,7 +51,9 @@ export const experiencesData = [
     start: "2025-09",
     end: null,
     date: "Sep 2025 – Present",
+    caseStudy: { href: "/work/bonds", label: "Read the bonds case study" },
     description: [
+      "Built **bond investing** from design to launch, live on web and both apps: browsing, KYC, checkout, payment updates, portfolio and selling, on top of Grip Connect.",
       "Built **Desk**, an advisor platform for recurring portfolio reviews with alerts for KYC, mandate and order failures, plus proposal tracking and WhatsApp notifications on FastAPI.",
       "Integrated **BSE StAR MF** APIs for STP and SWP orders, with a twice daily cron that reconciles every order with BSE and notifies investors.",
       "Built a website builder for financial advisors in **4 days**, released to **40,000+ users**, and cut its OpenAI image cost by **50%**.",
