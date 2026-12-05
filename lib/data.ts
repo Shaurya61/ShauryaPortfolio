@@ -103,7 +103,8 @@ export const featuredProject = {
   summary:
     "Feedback forms with an AI analyst built in. Build a form or describe it in a sentence, share the link, then ask questions about the responses and get answers backed by the exact quotes they came from.",
   date: "Oct 2024 – Present",
-  liveUrl: "https://aiform-olive.vercel.app/",
+  liveUrl: "https://sayso.shaurya.dev",
+  caseStudyUrl: "/projects/sayso",
   sourceUrl: "https://github.com/Shaurya61/aiform",
   stack: ["Next.js", "PostgreSQL", "pgvector", "Gemini API"],
   description: [

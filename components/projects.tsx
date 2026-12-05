@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import clsx from "clsx";
+import Link from "next/link";
 import SectionHeading from "./section-heading";
 import RichText from "./rich-text";
 import { featuredProject as project } from "@/lib/data";
@@ -192,6 +193,12 @@ export default function Projects() {
               >
                 Try Sayso
               </a>
+              <Link
+                href={project.caseStudyUrl}
+                className="rounded-full border border-rule px-6 py-3 transition-colors hover:border-ink"
+              >
+                Read the case study
+              </Link>
               <a
                 href={project.sourceUrl}
                 target="_blank"
