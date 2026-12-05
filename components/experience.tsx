@@ -12,9 +12,7 @@ export default function Experience() {
 
   return (
     <section id="work" ref={ref} className="scroll-mt-20 py-20 sm:py-28">
-      <SectionHeading note="Three companies, each its own branch. The colours match the graph above.">
-        Work
-      </SectionHeading>
+      <SectionHeading>Work</SectionHeading>
 
       <ol className="space-y-6">
         {experiencesData.map((job) => {

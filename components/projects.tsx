@@ -139,9 +139,7 @@ export default function Projects() {
 
   return (
     <section id="projects" ref={ref} className="scroll-mt-20 py-20 sm:py-28">
-      <SectionHeading note="A product I design, build and run on my own, on a branch that's been open since Oct 2024.">
-        Projects
-      </SectionHeading>
+      <SectionHeading>Projects</SectionHeading>
 
       <article className="relative overflow-hidden rounded-3xl border border-rule bg-surface p-6 sm:p-10 lg:p-14">
         {/* Soft wash in the branch colour, anchored behind the demo */}
